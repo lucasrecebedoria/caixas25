@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel - MoveBuss</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="module" src="firebase.js"></script>
+</head>
+<body class="bg-gradient-to-br from-black to-gray-800 min-h-screen text-white">
+  <header class="bg-gray-900 p-4 flex justify-between items-center">
+    <h1 class="text-xl font-bold">Painel MoveBuss</h1>
+    <button id="logoutBtn" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg">Sair</button>
+  </header>
+  <main class="p-6">
+    <p class="text-lg">Bem-vindo! Aqui virá a tela de abertura/fechamento de caixa.</p>
+  </main>
+  <script type="module">
+    import { logoutUser, checkAuth } from './firebase.js';
+    document.getElementById('logoutBtn').addEventListener('click', logoutUser);
+    checkAuth();
+  </script>
+</body>
+</html>
